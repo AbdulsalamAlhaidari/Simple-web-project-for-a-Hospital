@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المرضى - نظام إدارة المستشفى</title>
+    <link rel="icon" type="img" href="الصور/الشعار.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>إدارة المرضى</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="admin_dashboard.html">لوحة التحكم</a></li>
+            <li><a href="manage_doctors.html">إدارة الأطباء</a></li>
+            <li><a href="manage_appointments.html">إدارة المواعيد</a></li>
+            <li><a href="about.html">حول المشروع  </a></li>
+            <li><a href="Login.html">تسجيل الخروج</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section>
+            <h2>قائمة المرضى</h2>
+            <!-- سيتم عرض جدول المرضى هنا ديناميكياً -->
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th>الرقم التعريفي</th>
+                        <th>الاسم</th>
+                        <th>العمر</th>
+                        <th>الجنس</th>
+                        <th>العنوان</th>
+                        <th>رقم الغرفة</th>
+                        <th>القسم</th>
+                        <th>الطبيب المعالج</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- صفوف المرضى ستضاف هنا بواسطة JavaScript -->
+                </tbody>
+            </table>
+            <button class="button" onclick="showAddPatientForm()">إضافة مريض جديد</button>
+        </section>
+
+        <section id="addPatientFormContainer" style="display:none;">
+            <h2>إضافة مريض جديد</h2>
+            <form id="addPatientForm">
+                <div>
+                    <label for="patientId">الرقم التعريفي للمريض:</label>
+                    <input type="number" id="patientId" name="patientId" required>
+                </div>
+                <div>
+                    <label for="patientName">اسم المريض:</label>
+                    <input type="text" id="patientName" name="patientName" required>
+                </div>
+                <div>
+                    <label for="patientAge">عمر المريض:</label>
+                    <input type="number" id="patientAge" name="patientAge" required>
+                </div>
+                <div>
+                    <label for="patientGender">جنس المريض:</label>
+                    <select id="patientGender" name="patientGender" required>
+                        <option value="ذكر">ذكر</option>
+                        <option value="أنثى">أنثى</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="patientAddress">عنوان المريض:</label>
+                    <input type="text" id="patientAddress" name="patientAddress" required>
+                </div>
+                <div>
+                    <label for="roomNumber">رقم الغرفة:</label>
+                    <input type="text" id="roomNumber" name="roomNumber">
+                </div>
+                <div>
+                    <label for="department">القسم:</label>
+                    <input type="text" id="department" name="department" required>
+                </div>
+                <div>
+                    <label for="doctorName">الطبيب المعالج:</label>
+                    <input type="text" id="doctorName" name="doctorName" required>
+                </div>
+                <button type="submit" class="button">إضافة المريض</button>
+                <button type="button" class="button button-secondary" onclick="hideAddPatientForm()">إلغاء</button>
+            </form>
+        </section>
+        
+        <!-- نموذج تعديل المريض (مخفي افتراضياً) -->
+        <section id="editPatientFormContainer" style="display:none;">
+            <h2>تعديل بيانات المريض</h2>
+            <form id="editPatientForm">
+                <input type="hidden" id="editPatientIdOriginal" name="editPatientIdOriginal">
+                <div>
+                    <label for="editPatientId">الرقم التعريفي للمريض:</label>
+                    <input type="number" id="editPatientId" name="editPatientId" required readonly>
+                </div>
+                <div>
+                    <label for="editPatientName">اسم المريض:</label>
+                    <input type="text" id="editPatientName" name="editPatientName" required>
+                </div>
+                <div>
+                    <label for="editPatientAge">عمر المريض:</label>
+                    <input type="number" id="editPatientAge" name="editPatientAge" required>
+                </div>
+                <div>
+                    <label for="editPatientGender">جنس المريض:</label>
+                    <select id="editPatientGender" name="editPatientGender" required>
+                        <option value="ذكر">ذكر</option>
+                        <option value="أنثى">أنثى</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="editPatientAddress">عنوان المريض:</label>
+                    <input type="text" id="editPatientAddress" name="editPatientAddress" required>
+                </div>
+                <div>
+                    <label for="editRoomNumber">رقم الغرفة:</label>
+                    <input type="text" id="editRoomNumber" name="editRoomNumber">
+                </div>
+                <div>
+                    <label for="editDepartment">القسم:</label>
+                    <input type="text" id="editDepartment" name="editDepartment" required>
+                </div>
+                <div>
+                    <label for="editDoctorName">الطبيب المعالج:</label>
+                    <input type="text" id="editDoctorName" name="editDoctorName" required>
+                </div>
+                <button type="submit" class="button">حفظ التعديلات</button>
+                <button type="button" class="button button-secondary" onclick="hideEditPatientForm()">إلغاء</button>
+            </form>
+        </section>
+
+    </main>
+    <footer>
+        <p>&copy; 2025 نظام إدارة المستشفى. جميع الحقوق محفوظة.</p>
+    </footer>
+    <center> <div class="theme-toggle">
+            <button id="themeToggle" class="button-secondary">تبديل الوضع المظلم/الفاتح</button>
+        </div> </center>
+        <script src="theme.js"></script>
+    <script src="manage_patients.js"></script>
+</body>
+</html>

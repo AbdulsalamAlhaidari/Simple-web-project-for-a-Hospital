@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة الأطباء - نظام إدارة المستشفى</title>
+    <link rel="icon" type="img" href="الصور/الشعار.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>إدارة الأطباء</h1>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="admin_dashboard.html">لوحة التحكم</a></li>
+            <li><a href="manage_patients.html">إدارة المرضى</a></li>
+            <li><a href="manage_appointments.html">إدارة المواعيد</a></li>
+            <li><a href="about.html">حول المشروع  </a></li>
+            <li><a href="Login.html">تسجيل الخروج</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section>
+            <h2>قائمة الأطباء</h2>
+            <table id="doctorsTable">
+                <thead>
+                    <tr>
+                        <th>الرقم التعريفي</th>
+                        <th>الاسم</th>
+                        <th>القسم</th>
+                        <th>العنوان</th>
+                        <th>الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- سيتم ملء الصفوف هنا بواسطة JavaScript -->
+                </tbody>
+            </table>
+            <button class="button button-primary" onclick="showAddDoctorForm()">إضافة طبيب جديد</button>
+        </section>
+
+        <!-- نموذج إضافة طبيب -->
+        <section id="addDoctorFormContainer" style="display:none;">
+            <h2>إضافة طبيب جديد</h2>
+            <form id="addDoctorForm">
+                <div>
+                    <label for="doctorId">الرقم التعريفي للطبيب:</label>
+                    <input type="number" id="doctorId" name="doctorId" required>
+                </div>
+                <div>
+                    <label for="doctorName">اسم الطبيب:</label>
+                    <input type="text" id="doctorName" name="doctorName" required>
+                </div>
+                <div>
+                    <label for="doctorDepartment">قسم الطبيب:</label>
+                    <input type="text" id="doctorDepartment" name="doctorDepartment" required>
+                </div>
+                <div>
+                    <label for="doctorAddress">عنوان الطبيب:</label>
+                    <input type="text" id="doctorAddress" name="doctorAddress" required>
+                </div>
+                <button type="submit" class="button button-primary">إضافة الطبيب</button>
+                <button type="button" class="button button-secondary" onclick="hideAddDoctorForm()">إلغاء</button>
+            </form>
+        </section>
+
+        <!-- نموذج تعديل طبيب -->
+        <section id="editDoctorFormContainer" style="display:none;">
+            <h2>تعديل بيانات الطبيب</h2>
+            <form id="editDoctorForm">
+                <input type="hidden" id="editDoctorIdOriginal" name="editDoctorIdOriginal">
+                <div>
+                    <label for="editDoctorId">الرقم التعريفي للطبيب:</label>
+                    <input type="number" id="editDoctorId" name="editDoctorId" required readonly>
+                </div>
+                <div>
+                    <label for="editDoctorName">اسم الطبيب:</label>
+                    <input type="text" id="editDoctorName" name="editDoctorName" required>
+                </div>
+                <div>
+                    <label for="editDoctorDepartment">قسم الطبيب:</label>
+                    <input type="text" id="editDoctorDepartment" name="editDoctorDepartment" required>
+                </div>
+                <div>
+                    <label for="editDoctorAddress">عنوان الطبيب:</label>
+                    <input type="text" id="editDoctorAddress" name="editDoctorAddress" required>
+                </div>
+                <button type="submit" class="button button-primary">حفظ التعديلات</button>
+                <button type="button" class="button button-secondary" onclick="hideEditDoctorForm()">إلغاء</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 نظام إدارة المستشفى. جميع الحقوق محفوظة.</p>
+    </footer>
+    <center> <div class="theme-toggle">
+            <button id="themeToggle" class="button-secondary">تبديل الوضع المظلم/الفاتح</button>
+        </div> </center>
+        <script src="theme.js"></script>
+
+    <script src="manage_doctors.js"></script>
+</body>
+</html>

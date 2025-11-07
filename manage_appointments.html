@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المواعيد - نظام إدارة المستشفى</title>
+    <link rel="icon" type="img" href="الصور/الشعار.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>إدارة المواعيد</h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="admin_dashboard.html">لوحة التحكم</a></li>
+            <li><a href="manage_patients.html">إدارة المرضى</a></li>
+            <li><a href="manage_doctors.html">إدارة الأطباء</a></li>
+            <li><a href="about.html">حول المشروع  </a></li>
+            <li><a href="Login.html">تسجيل الخروج</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section>
+            <h2>قائمة المواعيد</h2>
+            <div style="margin-bottom: 20px;">
+            </div>
+            <table id="appointmentsTable">
+                <thead>
+                    <tr>
+                        <th>رقم الطبيب</th>
+                        <th>اسم الطبيب</th>
+                        <th>رقم المريض</th>
+                        <th>اسم المريض</th>
+                        <th>وقت بدء الجلسة</th>
+                        <th>وقت انتهاء الجلسة</th>
+                        <th>إجراءات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- صفوف المواعيد ستضاف هنا بواسطة JavaScript -->
+                </tbody>
+            </table>
+            <button class="button" onclick="showBookAppointmentForm()">حجز موعد جديد</button>
+        </section>
+
+        <section id="bookAppointmentFormContainer" style="display:none;">
+            <h2>حجز موعد جديد</h2>
+            <form id="bookAppointmentForm">
+                <div>
+                    <label for="appointmentDoctorId">الرقم التعريفي للطبيب:</label>
+                    <input type="number" id="appointmentDoctorId" name="appointmentDoctorId" required>
+                </div>
+                <div>
+                    <label for="appointmentPatientId">الرقم التعريفي للمريض:</label>
+                    <input type="number" id="appointmentPatientId" name="appointmentPatientId" required>
+                </div>
+                <div>
+                    <label for="sessionStart">وقت بدء الجلسة (مثال: 14:00):</label>
+                    <input type="time" id="sessionStart" name="sessionStart" required>
+                </div>
+                <div>
+                    <label for="sessionEnd">وقت انتهاء الجلسة (مثال: 15:00):</label>
+                    <input type="time" id="sessionEnd" name="sessionEnd" required>
+                </div>
+                <button type="submit" class="button">حجز الموعد</button>
+                <button type="button" class="button button-secondary" onclick="hideBookAppointmentForm()">إلغاء</button>
+            </form>
+        </section>
+        
+        <section id="editAppointmentFormContainer" style="display:none;">
+            <h2>تعديل موعد</h2>
+            <form id="editAppointmentForm">
+                <input type="hidden" id="editAppointmentOriginalDoctorId">
+                <input type="hidden" id="editAppointmentOriginalPatientId">
+                <input type="hidden" id="editAppointmentOriginalStartTime">
+
+                <div>
+                    <label>الطبيب:</label>
+                    <p id="editAppointmentDoctorInfo"></p> 
+                </div>
+                 <div>
+                    <label>المريض:</label>
+                    <p id="editAppointmentPatientInfo"></p>
+                </div>
+                <div>
+                    <label for="editSessionStart">وقت بدء الجلسة الجديد:</label>
+                    <input type="time" id="editSessionStart" name="editSessionStart" required>
+                </div>
+                <div>
+                    <label for="editSessionEnd">وقت انتهاء الجلسة الجديد:</label>
+                    <input type="time" id="editSessionEnd" name="editSessionEnd" required>
+                </div>
+                <button type="submit" class="button">حفظ التعديلات</button>
+                <button type="button" class="button button-secondary" onclick="hideEditAppointmentForm()">إلغاء</button>
+            </form>
+        </section>
+
+    </main>
+    <footer>
+        <p>&copy; 2025 نظام إدارة المستشفى. جميع الحقوق محفوظة.</p>
+    </footer>
+    <center> <div class="theme-toggle">
+            <button id="themeToggle" class="button-secondary">تبديل الوضع المظلم/الفاتح</button>
+        </div> </center>
+        <script src="theme.js"></script>
+    <script src="manage_appointments.js"></script>
+</body>
+</html>

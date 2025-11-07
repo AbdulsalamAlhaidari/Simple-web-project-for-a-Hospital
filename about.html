@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> نبذة عن المشروع </title>
+    <link rel="icon" type="img" href="الصور/الشعار.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>نبذة عن المشروع </h1>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="admin_dashboard.html">لوحة التحكم</a></li>
+            <li><a href="manage_patients.html">إدارة المرضى</a></li>
+            <li><a href="manage_doctors.html">إدارة الأطباء</a></li>
+            <li><a href="manage_appointments.html">إدارة المواعيد</a></li>
+            <li><a href="Login.html">تسجيل الخروج</a></li>
+        </ul>
+    </nav>
+    
+    <main>
+        <section class="about-project">
+            <h2>حول المشروع</h2>
+            <ul>
+                <li> <b> الغرض الرئيسي: إنشاء بيئة رقمية موحدة تجمع بين تسجيل ومتابعة بيانات المرضى والأطباء والمواعيد وغيرها من الخدمات المرتبطة بإدارة المستشفى. </li>
+                <li> <b> التصميم: واجهة ويب متوافقة مع الأجهزة المختلفة (حاسوب مكتبي، لابتوب، جهاز لوحي، هاتف ذكي)، مدعومة بخيار تبديل الوضع بين الفاتح والداكن لتناسب راحة المستخدمين.</b></li>
+                <li> <b> الهيكلية الأساسية:</b></li>
+                <ul>
+                    <li> <b> صفحة تسجيل الدخول (Login) لضمان صلاحيات الدخول.</b></li>
+                </ul> 
+            </ul>
+            
+        </section>
+
+        <section class="developer-section">
+            <h2> المطور</h2>
+            <div class="developer-section-content">
+                <div class="">
+                    <h3>عبد السلام فيصل الحيدري</h3>
+                    <img src="/الصور/عبد السلام الحيدري.jpg" alt="عبد السلام فيصل الحيدري" class="team-member-photo">
+                    <p>الرقم الجامعي: 20201234</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="technologies">
+            <h2>التقنيات المستخدمة</h2>
+            <ul class="tech-list">
+                <li>
+                    <strong>HTML5</strong>: استخدام العناصر الدلالية لبناء هيكل الصفحات
+                </li>
+                <li>
+                    <strong>CSS3</strong>: تنسيق الصفحات باستخدام Flexbox وGrid وتقنيات الاستجابة
+                </li>
+                <li>
+                    <strong>JavaScript</strong>: إضافة التفاعلية وإدارة التخزين المحلي
+                </li>
+                <li>
+                    <strong>localStorage</strong>: حفظ بيانات المهام على المتصفح
+                </li>
+            </ul>
+        </section>
+
+        <section class="project-features">
+            <h2>ميزات المشروع</h2>
+            <ul>
+                <li>تصميم متجاوب يعمل على جميع الأجهزة</li>
+                <li>شريط تنقل سهل الاستخدام</li>
+                <li>نموذج إنشاء المهام مع التحقق من الصحة</li>
+                <li>حفظ المهام باستخدام التخزين المحلي</li>
+                <li>خيار تبديل الوضع المظلم/الفاتح</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <div class="theme-toggle">
+            <button id="themeToggle" class="button-secondary">تبديل الوضع المظلم/الفاتح</button>
+        </div>
+    </footer>
+    <script src="theme.js"></script>
+</body>
+</html>

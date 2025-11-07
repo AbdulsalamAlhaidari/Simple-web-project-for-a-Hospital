@@ -1,0 +1,434 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --accent-color: #f39c12;
+    --text-color: #333;
+    --bg-color: #f5f5f5;
+    --card-bg: #fff;
+    --header-bg: linear-gradient(90deg, #3498db, #2ecc71);
+    --border-color: #e0e0e0;
+    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.dark-theme {
+    --primary-color: #2980b9;
+    --secondary-color: #27ae60;
+    --accent-color: #e67e22;
+    --text-color: #f5f5f5;
+    --bg-color: #222;
+    --card-bg: #333;
+    --header-bg: linear-gradient(90deg, #2980b9, #27ae60);
+    --border-color: #444;
+    --shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+header h1 {
+    background: var(--header-bg);
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    box-shadow: var(--shadow);
+    border-radius: 0 0 1rem 1rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    background-color: var(--card-bg);
+    padding: 0.5rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1rem;
+}
+
+nav ul li {
+    margin: 0 1rem;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--primary-color);
+    font-weight: bold;
+    transition: color 0.3s;
+    padding: 0.5rem 1rem;
+    border-radius: 0.3rem;
+}
+
+nav ul li a:hover {
+    color: var(--secondary-color);
+    background-color: rgba(0,0,0,0.05);
+}
+
+nav ul li a.active {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+main {
+    padding: 1rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+section {
+    background-color: var(--card-bg);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+}
+
+h2 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--secondary-color);
+    display: inline-block;
+    padding-bottom: 0.3rem;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 2rem;
+}
+
+.hero h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    border-bottom: none;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+
+.cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+/* Features Grid */
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.feature-card {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* Forms & Inputs */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+input[type="text"], 
+input[type="password"], 
+input[type="number"], 
+input[type="date"],
+select, 
+textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: 0.4rem;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus, 
+select:focus, 
+textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+    outline: none;
+}
+
+form label {
+    font-weight: 600;
+    color: var(--text-color);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.validation-message {
+    color: #e74c3c;
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+}
+
+/* Buttons */
+.button, 
+.button-primary, 
+.button-secondary {
+    padding: 0.8rem 1.2rem;
+    border: none;
+    border-radius: 0.6rem;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background 0.3s, transform 0.1s;
+}
+
+.button {
+    background-color: var(--primary-color);
+    color: #fff;
+}
+
+.button:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+}
+
+.button-primary {
+    background-color: var(--secondary-color);
+    color: #fff;
+}
+
+.button-primary:hover {
+    background-color: #27ae60;
+    transform: translateY(-1px);
+}
+
+.button-secondary {
+    background-color: var(--border-color);
+    color: var(--text-color);
+}
+
+.button-secondary:hover {
+    background-color: #d0d0d0;
+    transform: translateY(-1px);
+}
+
+/* Tasks List */
+.task-item {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.task-info {
+    flex: 1;
+}
+
+.task-title {
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+}
+
+.task-subject {
+    color: var(--primary-color);
+    font-size: 0.9rem;
+}
+
+.task-due-date {
+    font-size: 0.9rem;
+    color: var(--accent-color);
+}
+
+.task-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.task-priority {
+    padding: 0.3rem 0.6rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
+    color: white;
+}
+
+.priority-low {
+    background-color: #3498db;
+}
+
+.priority-medium {
+    background-color: #f39c12;
+}
+
+.priority-high {
+    background-color: #e74c3c;
+}
+
+.priority-urgent {
+    background-color: #c0392b;
+}
+
+.task-completed {
+    opacity: 0.6;
+}
+
+.task-completed .task-title {
+    text-decoration: line-through;
+}
+
+/* Task Controls */
+.task-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Summary Stats */
+.summary-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 1rem;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--card-bg);
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow);
+    flex: 1;
+    margin: 0 0.5rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-color);
+}
+
+/* Team Members */
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.team-member {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    text-align: center;
+}
+
+.team-member-photo {
+  width: 150px;           /* عرض الصورة */
+  height: 150px;          /* ارتفاع الصورة ثابت للحفاظ على شكل موحد */
+  object-fit: cover;      /* تقصّ الصورة لتملأ الإطار دون تشويه */
+  border-radius: 50%;     /* لجعل الصورة دائرية */
+  display: block;         /* تخلص من الفراغات الأسفل إذا كانت img عنصرًا سطريًّا */
+  margin: 0 auto 1rem;    /* يضع الصورة في المنتصف مع مسافة أسفلها قبل النص */
+  border: 2px solid var(--border-color); /* إطار رقيق للصورة */
+}
+
+.team-member h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-top: 1px solid var(--border-color);
+    margin-top: 2rem;
+}
+
+.theme-toggle {
+    margin-top: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    nav ul li {
+        margin: 0.5rem 0;
+    }
+    
+    .task-controls {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .summary-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .stat-card {
+        margin: 0;
+    }
+    
+    .cta-buttons {
+        flex-direction: column;
+    }
+    
+    .features-grid,
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+header .logo {
+  max-width: 150px;       /* حجم أصغر داخل الهيدر */
+  margin: auto ;         
+}
+.logo {
+  display: block;          /* يعالج المسافات الرأسية حول الصورة */
+  max-width: 200px;        /* أقصى عرض للشعار (قابل للتعديل حسب تصميمك) */
+  object-fit: cover;      /* تقصّ الصورة لتملأ الإطار دون تشويه */
+  border-radius: 50%;     /* لجعل الصورة دائرية */
+  height: auto;            /* يحافظ على نسبة الأبعاد الأصلية للشعار */
+  margin: 0 auto;          /* لو كان الشعار في المنتصف؛ اجعل التوسيط تلقائيًا */
+  /* أو استخدم margin-left أو margin-right حسب رغبتك لو تريده على اليسار/اليمين */
+  border: 2px solid var(--border-color); /* إطار رقيق للصورة */
+
+}
